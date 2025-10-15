@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rushikesh Jadhav - Blockchain Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #c9d1d9;
+            background: #0d1117;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        .hero {
+            margin-bottom: 80px;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #30363d;
+            flex-shrink: 0;
+            overflow: hidden;
+            object-fit: cover;
+        }
+
+        .intro {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #f0f6fc;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wave {
+            display: inline-block;
+            animation: wave 2.5s infinite;
+            transform-origin: 70% 70%;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            10%, 30% { transform: rotate(14deg); }
+            20% { transform: rotate(-8deg); }
+            40% { transform: rotate(-4deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #8b949e;
+            line-height: 1.6;
+        }
+
+        .description {
+            font-size: 1.1em;
+            color: #c9d1d9;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #c9d1d9;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            font-size: 0.95em;
+        }
+
+        .social-links a:hover {
+            background: #30363d;
+            border-color: #f78166;
+            color: #f78166;
+            transform: translateY(-2px);
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #21262d;
+        }
+
+        .section-header h2 {
+            font-size: 1.8em;
+            color: #f0f6fc;
+            font-weight: 600;
+        }
+
+        .view-more {
+            color: #f78166;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .view-more:hover {
+            color: #ea6045;
+            gap: 10px;
+        }
+
+        .view-more::after {
+            content: '→';
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #f78166, #ea6045, #ff6b9d);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #f78166;
+            box-shadow: 0 10px 30px rgba(247, 129, 102, 0.15);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #f0f6fc;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: #8b949e;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: #21262d;
+            color: #f78166;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 500;
+            border: 1px solid #30363d;
+        }
+
+        .experience-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 3px solid #f78166;
+            transition: all 0.2s ease;
+        }
+
+        .experience-card:hover {
+            border-color: #f78166;
+            box-shadow: 0 5px 20px rgba(247, 129, 102, 0.1);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .role {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #f0f6fc;
+        }
+
+        .company {
+            color: #58a6ff;
+            font-weight: 500;
+        }
+
+        .duration {
+            color: #8b949e;
+            font-size: 0.9em;
+        }
+
+        .highlights {
+            margin-top: 10px;
+        }
+
+        .highlights li {
+            margin-left: 20px;
+            margin-bottom: 8px;
+            color: #c9d1d9;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-tag {
+            background: #21262d;
+            color: #f78166;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 0.95em;
+            font-weight: 500;
+            border: 1px solid #30363d;
+            transition: all 0.2s ease;
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            background: #f78166;
+            color: #0d1117;
+            border-color: #f78166;
+            transform: translateY(-2px);
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 50px 40px;
+            background: linear-gradient(135deg, #f78166 0%, #ea6045 50%, #ff6b9d 100%);
+            border-radius: 12px;
+            color: #0d1117;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .cta-section h2 {
+            color: #0d1117;
+            margin-bottom: 15px;
+            font-size: 2em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section p {
+            color: #0d1117;
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #0d1117;
+            color: #f78166;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            border: 2px solid #0d1117;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: #161b22;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #8b949e;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 60px 25px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .profile-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="profile-section">
+                <img src="pfp.jpg" alt="Rushikesh Jadhav" class="profile-image">
+                <div class="intro">
+                    <h1>Hi, I'm Rushikesh <span class="wave"></span></h1>
+                    <p class="subtitle">Founding Engineer & Tech Lead at 8 Bit Studios</p>
+                </div>
+            </div>
+            
+            <p class="description">
+                I’ve spent over 3 years building and scaling multichain projects across 4+ networks, securing over $200K in grants in the process and 
+                learnt a ton about what it takes to go from an idea to a whole protocol.
+                When I’m not building, I share what I learn through tutorials and videos to help others ship faster in the multichain world.
+            </p>
+            
+            <p class="description">
+                On this site, you can explore about my work, Projects I've worked on, my technical articles and videos. 
+            </p>
+            
+            <div class="social-links">
+                <a href="https://github.com/Rushikesh0125" target="_blank">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="margin-right: 8px;">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                    </svg>
+                    GitHub
+                </a>
+                <a href="mailto:jadhav.rushikesh.ggl@gmail.com">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
+                        <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-.904.732-1.636 1.636-1.636h.91L12 8.91l9.454-5.09h.91c.904 0 1.636.732 1.636 1.637z"/>
+                    </svg>
+                    Email
+                </a>
+                <a href="https://0xrushya.hashnode.dev" target="_blank">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                    Blog
+                </a>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2>Work Experience</h2>
+            </div>
+            
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <div class="role">Founding Engineer & Tech Lead</div>
+                        <div class="company">8 Bit Studios</div>
+                    </div>
+                    <div class="duration">July 2023 - Present</div>
+                </div>
+                <ul class="highlights">
+                    <li>Led development of multichain gameFi and DeFi protocols</li>
+                    <li>Secured <strong>$200K+ in grants</strong> from Wormhole and Berachain</li>
+                    <li>Managed team of <strong>7+ engineers</strong> across Unity, Web3, and Unchain backends</li>
+                    <li>Architected multichain DeFi protocol (<strong>4+ chains</strong>) with sustainable crypto-economics</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <div class="role">Smart Contracts & Backend Engineer</div>
+                        <div class="company">Nonceblox</div>
+                    </div>
+                    <div class="duration">Mar 2024 - Aug 2024</div>
+                </div>
+                <ul class="highlights">
+                    <li>Designed smart contracts for custom tokens and cross-chain protocols</li>
+                    <li>Delivered <strong>4 projects</strong> in <strong>6-month</strong> contract</li>
+                    <li>Led on-chain development for DIDs, tokens, and cross-chain contracts</li>
+                </ul>
+            </div>
+
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div>
+                        <div class="role">Smart Contract Developer</div>
+                        <div class="company">Freelance</div>
+                    </div>
+                    <div class="duration">May 2022 - Feb 2023</div>
+                </div>
+                <ul class="highlights">
+                    <li>Delivered <strong>3+ projects</strong> in <strong>8 months</strong></li>
+                    <li>Consulted on betting, RWA, and sustainable tokenomics solutions</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2>Featured Projects</h2>
+                <a href="https://github.com/Rushikesh0125" class="view-more">View More</a>
+            </div>
+            <div class="grid">
+                <div class="card" onclick="window.open('https://github.com/Rushikesh0125/describeJs', '_blank')">
+                    <div class="card-icon">🤖</div>
+                    <h3>DescribeJs</h3>
+                    <p><strong>AI-driven</strong> api framework to create simple apis and <strong>call endpoints in simple english</strong> with multiple database support</strong>.</p>
+                    <div class="card-tags">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">NLP</span>
+                        <span class="tag">Node</span>
+                    </div>
+                </div>
+                
+                <div class="card" onclick="window.open('https://github.com/Rushikesh0125/zk-express', '_blank')">
+                    <div class="card-icon">🔐</div>
+                    <h3>Zk-express</h3>
+                    <p><strong>Privacy-first</strong> checkout with portable, <strong>CIBIL-style reputation</strong> for self-identity, keeping logistics data confidential.</p>
+                    <div class="card-tags">
+                        <span class="tag">Solidity</span>
+                        <span class="tag">NextJS</span>
+                        <span class="tag">LLM</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2>Developer Education</h2>
+            </div>
+
+            
+            <div style="margin-top: 40px;">
+                <h3 style="color: #f0f6fc; font-size: 1.3em; margin-bottom: 20px;">📝 Technical Articles</h3>
+                <p style="color: #8b949e; margin-bottom: 20px;">In-depth guides on <strong>cross-chain smart contracts</strong>, <strong>Wormhole queries</strong>, <strong>chain abstraction</strong>, and <strong>multichain dApp development</strong>.</p>
+                <div style="background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 25px;">
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin: 12px 0; color: #c9d1d9; padding: 8px 0; border-bottom: 1px solid #21262d;">
+                            <a href="https://0xrushya.hashnode.dev/" target="_blank" style="color: #f78166; text-decoration: none; font-weight: 500;">Guide to develop cross-chain smart contracts</a>
+                        </li>
+                        <li style="margin: 12px 0; color: #c9d1d9; padding: 8px 0; border-bottom: 1px solid #21262d;">
+                            <a href="https://0xrushya.hashnode.dev/" target="_blank" style="color: #f78166; text-decoration: none; font-weight: 500;">Wormhole queries - sync state across the chains</a>
+                        </li>
+                        <li style="margin: 12px 0; color: #c9d1d9; padding: 8px 0; border-bottom: 1px solid #21262d;">
+                            <a href="https://0xrushya.hashnode.dev/" target="_blank" style="color: #f78166; text-decoration: none; font-weight: 500;">Chain abstraction design decisions & trade-offs</a>
+                        </li>
+                        <li style="margin: 12px 0; color: #c9d1d9; padding: 8px 0; border-bottom: 1px solid #21262d;">
+                            <a href="https://0xrushya.hashnode.dev/" target="_blank" style="color: #f78166; text-decoration: none; font-weight: 500;">Essential tech for creating multichain dApps</a>
+                        </li>
+                        <li style="margin: 12px 0; color: #f78166; padding: 8px 0; font-weight: 500;">
+                            <a href="https://0xrushya.hashnode.dev/" target="_blank" style="color: #f78166; text-decoration: none;">+ more articles on Hashnode →</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2>Technical Skills</h2>
+            </div>
+            <div class="skills-container">
+                <span class="skill-tag">Solidity</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">TypeScript</span>
+                <span class="skill-tag">C#</span>
+                <span class="skill-tag">Go</span>
+                <span class="skill-tag">Hardhat</span>
+                <span class="skill-tag">Foundry</span>
+                <span class="skill-tag">Unity</span>
+                <span class="skill-tag">Express</span>
+                <span class="skill-tag">Ethers</span>
+                <span class="skill-tag">viem</span>
+                <span class="skill-tag">Interop</span>
+                <span class="skill-tag">Oracles</span>
+                <span class="skill-tag">DeFi</span>
+                <span class="skill-tag">Proxies</span>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>Let's Build Something Together</h2>
+            <p>
+                Interested in collaborating on Web3 projects, need technical consultation, 
+                or want to discuss multichain architecture?
+            </p>
+            <a href="mailto:jadhav.rushikesh.ggl@gmail.com" class="cta-button">Get In Touch</a>
+        </div>
+
+        <footer>
+            <p>© 2024 Rushikesh Jadhav</p>
+        </footer>
+    </div>
+</body>
+</html>
